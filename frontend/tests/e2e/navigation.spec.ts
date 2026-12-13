@@ -20,11 +20,13 @@ test.describe("Navigation and Tabs", () => {
     await page.waitForLoadState("domcontentloaded")
     await expect(page.locator("text=MVG Observer")).toBeVisible()
 
-    // Check if header links are present and clickable
-    const overviewLinkDE = page.locator('a:has-text("Übersicht")')
-    const overviewLinkEN = page.locator('a:has-text("Overview")')
-    const insightsLinkDE = page.locator('a:has-text("Einblicke")')
-    const insightsLinkEN = page.locator('a:has-text("Insights")')
+    // Check if header links are present and clickable. Scope to the header,
+    // because the homepage notice links to Insights as well.
+    const header = page.locator("header")
+    const overviewLinkDE = header.locator('a:has-text("Übersicht")')
+    const overviewLinkEN = header.locator('a:has-text("Overview")')
+    const insightsLinkDE = header.locator('a:has-text("Einblicke")')
+    const insightsLinkEN = header.locator('a:has-text("Insights")')
 
     // Navigate to insights (try both languages)
     const insightsLink = (await insightsLinkDE.isVisible())
