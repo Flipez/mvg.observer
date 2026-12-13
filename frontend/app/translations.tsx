@@ -22,6 +22,16 @@ const resources = {
         PITA: "Point In Time Analytics",
         Metrics: "Metrics",
       },
+      LiveEnded: {
+        Title: "Live data has ended",
+        Intro:
+          "This site no longer collects departure data. The live overview of current departures and delays has been switched off, because there is no new data to show.",
+        Archive:
+          "Everything collected up to that point is still available: explore delays per station in Insights, look at individual days in Point In Time Analytics, or download the full dataset.",
+        Dataset: "Download dataset",
+        Outlook:
+          "The site will be reworked into an archive of the collected data.",
+      },
       Welcome: {
         Card: {
           Status: {
@@ -164,6 +174,16 @@ const resources = {
         Insights: "Einblicke",
         PITA: "Point-in-Time Analyse",
         Metrics: "Metriken",
+      },
+      LiveEnded: {
+        Title: "Keine Live-Daten mehr",
+        Intro:
+          "Diese Seite sammelt keine Abfahrtsdaten mehr. Die Live-Übersicht der aktuellen Abfahrten und Verspätungen wurde abgeschaltet, da keine neuen Daten mehr hinzukommen.",
+        Archive:
+          "Alle bis dahin gesammelten Daten sind weiterhin verfügbar: Verspätungen pro Station unter Einblicke, einzelne Tage in der Point-in-Time Analyse, oder der komplette Datensatz zum Herunterladen.",
+        Dataset: "Datensatz herunterladen",
+        Outlook:
+          "Die Seite wird zu einem Archiv der gesammelten Daten umgebaut.",
       },
       Welcome: {
         Card: {

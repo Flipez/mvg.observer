@@ -1,43 +1,18 @@
 import { expect, test } from "@playwright/test"
 
 test.describe("Navigation and Tabs", () => {
-  test("main navigation tabs work correctly", async ({ page }) => {
+  test("homepage links to the archived views", async ({ page }) => {
     await page.goto("/")
     await page.waitForLoadState("domcontentloaded")
-    await expect(page.locator("text=MVG Observer")).toBeVisible()
 
-    // Check all tabs are present
-    const matrixTab = page.locator('button:has-text("Matrix")')
-    await expect(matrixTab).toBeVisible()
+    const notice = page.getByTestId("live-data-ended")
+    await expect(notice).toBeVisible()
 
-    // Check table tab (either language)
-    const tableTabDE = page.locator('button:has-text("Tabelle")')
-    const tableTabEN = page.locator('button:has-text("Table")')
-    const tableTab = (await tableTabDE.isVisible()) ? tableTabDE : tableTabEN
-    await expect(tableTab).toBeVisible()
-
-    // Check map tab (either language)
-    const mapTabDE = page.locator('button:has-text("Karte")')
-    const mapTabEN = page.locator('button:has-text("Map")')
-    const mapTab = (await mapTabDE.isVisible()) ? mapTabDE : mapTabEN
-    await expect(mapTab).toBeVisible()
-
-    // Matrix tab should be active by default
-    await expect(matrixTab).toHaveAttribute("data-state", "active")
-
-    // Click Table tab
-    await tableTab.click()
-    await expect(tableTab).toHaveAttribute("data-state", "active")
-    await expect(matrixTab).toHaveAttribute("data-state", "inactive")
-
-    // Click Map tab
-    await mapTab.click()
-    await expect(mapTab).toHaveAttribute("data-state", "active")
-    await expect(tableTab).toHaveAttribute("data-state", "inactive")
-
-    // Go back to Matrix
-    await matrixTab.click()
-    await expect(matrixTab).toHaveAttribute("data-state", "active")
+    // The notice links to Insights (either language)
+    await notice
+      .locator('a:has-text("Insights"), a:has-text("Einblicke")')
+      .click()
+    await expect(page).toHaveURL(/.*insights/)
   })
 
   test("header navigation links work", async ({ page }) => {
@@ -45,11 +20,13 @@ test.describe("Navigation and Tabs", () => {
     await page.waitForLoadState("domcontentloaded")
     await expect(page.locator("text=MVG Observer")).toBeVisible()
 
-    // Check if header links are present and clickable
-    const overviewLinkDE = page.locator('a:has-text("Übersicht")')
-    const overviewLinkEN = page.locator('a:has-text("Overview")')
-    const insightsLinkDE = page.locator('a:has-text("Einblicke")')
-    const insightsLinkEN = page.locator('a:has-text("Insights")')
+    // Check if header links are present and clickable. Scope to the header,
+    // because the homepage notice links to Insights as well.
+    const header = page.locator("header")
+    const overviewLinkDE = header.locator('a:has-text("Übersicht")')
+    const overviewLinkEN = header.locator('a:has-text("Overview")')
+    const insightsLinkDE = header.locator('a:has-text("Einblicke")')
+    const insightsLinkEN = header.locator('a:has-text("Insights")')
 
     // Navigate to insights (try both languages)
     const insightsLink = (await insightsLinkDE.isVisible())
@@ -123,16 +100,6 @@ test.describe("Navigation and Tabs", () => {
         page.locator('a:has-text("Insights"), a:has-text("Einblicke")')
       ).toBeVisible()
     }
-
-    // Tab navigation should still work on mobile
-    const tableTab = page.locator(
-      'button:has-text("Table"), button:has-text("Tabelle")'
-    )
-
-    if (await tableTab.isVisible()) {
-      await tableTab.click()
-      await expect(tableTab).toHaveAttribute("data-state", "active")
-    }
   })
 
   test("keyboard navigation works", async ({ page }) => {
@@ -147,15 +114,5 @@ test.describe("Navigation and Tabs", () => {
     // Test that focused element is visible
     const focusedElement = page.locator(":focus")
     await expect(focusedElement).toBeVisible()
-
-    // Test Enter key on tabs
-    const tableTab = page.locator(
-      'button:has-text("Table"), button:has-text("Tabelle")'
-    )
-    if (await tableTab.isVisible()) {
-      await tableTab.focus()
-      await page.keyboard.press("Enter")
-      await expect(tableTab).toHaveAttribute("data-state", "active")
-    }
   })
 })

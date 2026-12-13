@@ -4,7 +4,7 @@ test.describe("Language Switching", () => {
   test("can switch between German and English", async ({ page }) => {
     await page.goto("/")
 
-    // Wait for page to load (not networkidle due to SSE connections)
+    // Wait for page to load
     await page.waitForLoadState("domcontentloaded")
     await expect(page.locator("text=MVG Observer")).toBeVisible()
 
@@ -29,7 +29,9 @@ test.describe("Language Switching", () => {
       'button[data-testid="language-switcher"] span'
     )
     await expect(languageSwitcherText).toContainText("en")
-    await expect(page.locator('button:has-text("Matrix")')).toBeVisible()
+    await expect(page.getByTestId("live-data-ended")).toContainText(
+      "Live data has ended"
+    )
 
     // Switch back to German
     await page.locator('button[data-testid="language-switcher"]').click()
@@ -44,7 +46,9 @@ test.describe("Language Switching", () => {
       'button[data-testid="language-switcher"] span'
     )
     await expect(languageSwitcherTextDE).toContainText("de")
-    await expect(page.locator('button:has-text("Tabelle")')).toBeVisible()
+    await expect(page.getByTestId("live-data-ended")).toContainText(
+      "Keine Live-Daten mehr"
+    )
   })
 
   test("language preference persists after page reload", async ({ page }) => {

@@ -34,16 +34,21 @@ export default function About() {
               data.mvg.auch.cool
               <ExternalLink className="size-3" />
             </a>{" "}
-            is sourced from MVG&apos;s official API endpoint. It contains
+            was sourced from MVG&apos;s official API endpoint. It contains
             real-time departure information from all Munich subway stations.
+          </p>
+          <p className="text-muted-foreground">
+            Data collection has ended. No new departures are recorded, and the
+            live overview has been switched off. The data collected so far
+            remains available.
           </p>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <h4 className="font-semibold">Collection Process</h4>
               <ul className="space-y-1 text-sm text-muted-foreground">
-                <li>• Stations scraped every five minutes</li>
-                <li>• All available departures stored</li>
+                <li>• Stations were scraped every five minutes</li>
+                <li>• All available departures were stored</li>
                 <li>• No retries on failed requests</li>
                 <li>• Rate-limited to prevent API overload</li>
               </ul>
