@@ -14,11 +14,6 @@ function useNavItems() {
     { label: t("Links.Insights"), link: "/insights", blank: false },
     { label: t("Links.PITA"), link: "/pita", blank: false },
     { label: t("Links.Metrics"), link: "/grafana", blank: false },
-    {
-      label: "Status",
-      link: "https://status.auch.cool/status/mvg",
-      blank: true,
-    },
     { label: "About", link: "/about", blank: false },
   ]
 }

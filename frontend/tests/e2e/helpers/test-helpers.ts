@@ -29,15 +29,6 @@ export class TestHelpers {
   }
 
   /**
-   * Navigate to a specific tab on the homepage
-   */
-  async navigateToTab(tab: "Matrix" | "Table" | "Tabelle" | "Map" | "Karte") {
-    const tabButton = this.page.locator(`button:has-text("${tab}")`)
-    await tabButton.click()
-    await expect(tabButton).toHaveAttribute("data-state", "active")
-  }
-
-  /**
    * Select a station in the insights page dropdown
    */
   async selectStation(stationName: string) {
@@ -156,13 +147,6 @@ export const TEST_DATA = {
     english: "English",
     german: "Deutsch",
   },
-  tabs: {
-    matrix: "Matrix",
-    table: "Table",
-    tableDE: "Tabelle",
-    map: "Map",
-    mapDE: "Karte",
-  },
 }
 
 /**
@@ -189,20 +173,14 @@ export class CustomAssertions {
     )
     if (language === "English") {
       await expect(languageSwitcherText).toContainText("en")
-      await expect(this.page.locator('button:has-text("Matrix")')).toBeVisible()
+      await expect(this.page.getByTestId("live-data-ended")).toContainText(
+        "Live data has ended"
+      )
     } else {
       await expect(languageSwitcherText).toContainText("de")
-      await expect(
-        this.page.locator('button:has-text("Tabelle")')
-      ).toBeVisible()
+      await expect(this.page.getByTestId("live-data-ended")).toContainText(
+        "Keine Live-Daten mehr"
+      )
     }
-  }
-
-  /**
-   * Assert that a tab is currently active
-   */
-  async assertTabActive(tabName: string) {
-    const tab = this.page.locator(`button:has-text("${tabName}")`)
-    await expect(tab).toHaveAttribute("data-state", "active")
   }
 }

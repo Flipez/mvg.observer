@@ -1,42 +1,51 @@
-import { DepartureGrid } from "~/components/departures/grid"
-import { SubwayMap } from "~/components/departures/map"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
-import { WelcomeBlock } from "~/components/welcome"
-import { useDepartures } from "~/hooks/use-departures"
-import { Trans, useTranslation } from "react-i18next"
+import { Link } from "@remix-run/react"
+import { Button } from "~/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card"
+import { ExternalLink, Info } from "lucide-react"
+import { useTranslation } from "react-i18next"
 
-import { columns } from "../components/departures/table/columns"
-import { DataTable } from "../components/departures/table/data-table"
-
+// The live departure feed (matrix, table and map) was retired when data
+// collection stopped. The components and the useDepartures hook are kept in
+// the codebase so the views can be reused for a historical replay later.
 export default function Index() {
-  const { stationList, globalDelay } = useDepartures()
-  useTranslation() // This ensures the component re-renders on language change
+  const { t } = useTranslation()
 
   return (
-    <div className="mt-5">
-      <Tabs defaultValue="grid">
-        <TabsList className="mx-5 grid grid-cols-3">
-          <TabsTrigger value="grid">
-            <Trans>Tabs.Matrix</Trans>
-          </TabsTrigger>
-          <TabsTrigger value="table">
-            <Trans>Tabs.Table</Trans>
-          </TabsTrigger>
-          <TabsTrigger value="map">
-            <Trans>Tabs.Map</Trans>
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="grid">
-          <WelcomeBlock stations={stationList} globalDelay={globalDelay} />
-          <DepartureGrid stations={stationList} />
-        </TabsContent>
-        <TabsContent value="table">
-          <DataTable columns={columns} data={Object.values(stationList)} />
-        </TabsContent>
-        <TabsContent value="map">
-          <SubwayMap stations={stationList} />
-        </TabsContent>
-      </Tabs>
+    <div className="container mx-auto max-w-3xl py-8">
+      <Card data-testid="live-data-ended">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Info className="size-5" />
+            {t("LiveEnded.Title")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p>{t("LiveEnded.Intro")}</p>
+          <p className="text-muted-foreground">{t("LiveEnded.Archive")}</p>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild>
+              <Link to="/insights">{t("Links.Insights")}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link to="/pita">{t("Links.PITA")}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href="https://data.mvg.auch.cool"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1"
+              >
+                {t("LiveEnded.Dataset")}
+                <ExternalLink className="size-3" />
+              </a>
+            </Button>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            {t("LiveEnded.Outlook")}
+          </p>
+        </CardContent>
+      </Card>
     </div>
   )
 }

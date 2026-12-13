@@ -7,26 +7,11 @@ test.describe("Smoke Tests", () => {
     // Check if the main title is visible
     await expect(page.locator("text=MVG Observer")).toBeVisible()
 
-    // Check if the main tabs are present
-    await expect(page.locator('button:has-text("Matrix")')).toBeVisible()
+    // The live overview was retired; the homepage explains that instead
+    await expect(page.getByTestId("live-data-ended")).toBeVisible()
 
-    // Check if table tab exists (either German or English)
-    const tableTabDE = page.locator('button:has-text("Tabelle")')
-    const tableTabEN = page.locator('button:has-text("Table")')
-    if (await tableTabDE.isVisible()) {
-      await expect(tableTabDE).toBeVisible()
-    } else {
-      await expect(tableTabEN).toBeVisible()
-    }
-
-    // Check if map tab exists (either German or English)
-    const mapTabDE = page.locator('button:has-text("Karte")')
-    const mapTabEN = page.locator('button:has-text("Map")')
-    if (await mapTabDE.isVisible()) {
-      await expect(mapTabDE).toBeVisible()
-    } else {
-      await expect(mapTabEN).toBeVisible()
-    }
+    // The live tabs must be gone
+    await expect(page.locator('button:has-text("Matrix")')).toHaveCount(0)
   })
 
   test("insights page loads successfully", async ({ page }) => {
